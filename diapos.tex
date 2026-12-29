@@ -1,0 +1,263 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[french]{babel}
+\usepackage[no-math]{fontspec}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\definecolor{bleufonce}{RGB}{25,55,100}
+\definecolor{bleuclair}{RGB}{0,110,180}
+\definecolor{fondclair}{RGB}{246,249,252}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=bleufonce}
+\setbeamercolor{frametitle}{fg=white,bg=bleufonce}
+\setbeamercolor{title}{fg=bleufonce}
+\setbeamercolor{block title}{fg=white,bg=bleuclair}
+\setbeamercolor{block body}{fg=black,bg=fondclair}
+\setbeamercolor{footline}{fg=bleufonce,bg=fondclair}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize 404 Squad \hspace{0.8em} | \hspace{0.8em} \insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{0.5em}}
+\setbeamertemplate{itemize item}{\color{bleuclair}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{bleuclair}$\bullet$}
+
+\title[Autonomie des robots chirurgicaux]{L'évolution de l'autonomie des robots chirurgicaux}
+\subtitle{Projet PPEI -- 404 Squad}
+\author{Nouara RIMANI \and Asma ALLEG \and Meriem MERIDJA \and Nadia CHAKROUN}
+\date{Année universitaire 2026--2027}
+
+\begin{document}
+\begin{frame}[plain]
+\begin{columns}[c]
+\begin{column}{0.57\textwidth}
+{\color{bleufonce}\LARGE\bfseries L'évolution de l'autonomie des robots chirurgicaux\par}
+\vspace{0.6cm}
+{\large\bfseries 404 Squad\par}
+\vspace{0.35cm}
+{\small Nouara RIMANI \quad Asma ALLEG\par
+Meriem MERIDJA \quad Nadia CHAKROUN\par}
+\vspace{0.45cm}
+{\small\bfseries Année universitaire 2026--2027}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering\includegraphics[width=\linewidth,keepaspectratio]{robot.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Plan de la présentation}
+\begin{enumerate}
+\setlength{\itemsep}{0.6em}
+\item Introduction et historique
+\item De l'assistance à l'autonomie
+\item Technologies et exemples : da Vinci et STAR
+\item Avantages, limites et perspectives
+\item Conclusion
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Pourquoi des robots en chirurgie ?}
+\begin{itemize}
+\setlength{\itemsep}{0.9em}
+\item Aider le chirurgien à réaliser des gestes précis.
+\item Améliorer la visualisation et le contrôle des instruments.
+\item Passer progressivement de l'assistance à l'exécution de certaines tâches automatisées.
+\end{itemize}
+\begin{block}{Ce qu'on cherche à comprendre}
+Jusqu'où un robot peut-il agir de manière autonome tout en garantissant la sécurité du patient ?
+\end{block}
+\end{frame}
+
+\begin{frame}{Quelques étapes historiques}
+\begin{itemize}
+\setlength{\itemsep}{0.75em}
+\item \textbf{1985 :} PUMA 560, assistance au placement d'une aiguille lors d'une biopsie.
+\item \textbf{Années 1990 :} ROBODOC, gestes réalisés selon un plan préopératoire.
+\item \textbf{2000 :} diffusion des systèmes da Vinci et ZEUS.
+\item \textbf{2001 :} opération Lindbergh, intervention à distance avec ZEUS.
+\item \textbf{Aujourd'hui :} recherche sur l'autonomie de tâches ciblées, notamment avec STAR.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{De l'assistance à l'autonomie}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{block}{Assistance}
+Le chirurgien commande les mouvements du robot.
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Automatisation}
+Le robot exécute une tâche programmée à l'avance.
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Autonomie ciblée}
+Le système adapte certaines actions à ce qu'il observe.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.7cm}
+\centering\color{bleufonce}\bfseries Le chirurgien conserve un rôle essentiel de supervision.
+\end{frame}
+
+\begin{frame}{Comment fonctionne un robot plus autonome ?}
+\begin{enumerate}
+\setlength{\itemsep}{1em}
+\item \textbf{Percevoir :} caméras et capteurs observent les tissus et les instruments.
+\item \textbf{Analyser :} des algorithmes interprètent les données.
+\item \textbf{Décider :} le système planifie une action dans un cadre défini.
+\item \textbf{Agir et s'adapter :} les instruments exécutent puis ajustent le mouvement.
+\end{enumerate}
+\vspace{0.35cm}
+\begin{block}{La place du chirurgien}
+Le chirurgien définit les objectifs, surveille et peut intervenir.
+\end{block}
+\end{frame}
+
+\begin{frame}{Les technologies utilisées}
+\begin{itemize}
+\setlength{\itemsep}{1em}
+\item \textbf{Vision 3D :} meilleure perception de la zone opératoire.
+\item \textbf{Capteurs :} suivi de la position des instruments et des mouvements.
+\item \textbf{Algorithmes de contrôle :} précision et coordination des bras robotisés.
+\item \textbf{Intelligence artificielle :} recherche sur la reconnaissance des tissus et la planification.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemple 1 : le système da Vinci}
+\begin{columns}[c]
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+\setlength{\itemsep}{0.8em}
+\item Console pilotée par le chirurgien.
+\item Bras robotisés et vision tridimensionnelle.
+\item Gestes précis, avec filtrage de certains tremblements.
+\item \textbf{Pas d'autonomie opératoire :} le chirurgien contrôle les instruments.
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering\includegraphics[width=\linewidth,keepaspectratio]{robot.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Exemple 2 : le robot STAR}
+\begin{itemize}
+\setlength{\itemsep}{0.95em}
+\item \textbf{STAR :} Smart Tissue Autonomous Robot.
+\item Système expérimental destiné à automatiser certaines tâches chirurgicales.
+\item Utilise la vision et des algorithmes pour suivre des tissus mous déformables.
+\item A été étudié pour des étapes de suture intestinale sur des modèles expérimentaux.
+\end{itemize}
+\begin{block}{En résumé}
+STAR illustre l'autonomie de tâches précises, \textbf{pas} une opération complète réalisée seul sur un patient.
+\end{block}
+\end{frame}
+
+\begin{frame}{da Vinci et STAR : quelle différence ?}
+\begin{table}
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{p{0.23\textwidth}p{0.32\textwidth}p{0.32\textwidth}}
+\textbf{Critère} & \textbf{da Vinci} & \textbf{STAR} \\\hline
+Fonction & Assistance au chirurgien & Recherche sur l'automatisation \\
+Commande & Gestes pilotés par l'humain & Certaines tâches planifiées par le système \\
+Autonomie & Très limitée & Ciblée et expérimentale \\
+\end{tabular}
+\end{table}
+\end{frame}
+
+\begin{frame}{Quels avantages ?}
+\begin{itemize}
+\setlength{\itemsep}{1em}
+\item Précision et stabilité des gestes.
+\item Meilleure visualisation de certaines structures anatomiques.
+\item Possibilité de réaliser certaines interventions par de petites incisions.
+\item À terme, automatisation de tâches répétitives sous supervision.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Les limites et les risques}
+\begin{itemize}
+\setlength{\itemsep}{0.9em}
+\item \textbf{Technique :} les tissus bougent et se déforment.
+\item \textbf{Sécurité :} erreurs de capteurs, de vision ou de logiciel.
+\item \textbf{Économie :} coût d'achat, de formation et de maintenance.
+\item \textbf{Responsabilité :} décisions et interventions en cas d'incident.
+\item \textbf{Cybersécurité :} protection des systèmes et des données.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Perspectives : quelle place pour le chirurgien ?}
+\begin{itemize}
+\setlength{\itemsep}{1em}
+\item Développer une meilleure reconnaissance des tissus.
+\item Adapter les gestes aux situations imprévues.
+\item Renforcer les tests, la fiabilité et la sécurité.
+\item Maintenir la supervision et les décisions médicales humaines.
+\end{itemize}
+\begin{block}{Bilan}
+Une collaboration plus efficace entre le chirurgien et le robot, plutôt qu'un remplacement du chirurgien.
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+\setlength{\itemsep}{1.2em}
+\item Les robots chirurgicaux sont passés de l'assistance à des formes d'automatisation ciblée.
+\item da Vinci et STAR illustrent deux niveaux très différents d'autonomie.
+\item La sécurité du patient et le contrôle humain restent essentiels.
+\end{itemize}
+\vspace{0.65cm}
+\centering\Large\bfseries\color{bleufonce}Merci pour votre attention !
+\end{frame}
+
+\begin{frame}{Sources}
+\small
+
+\begin{itemize}
+
+    \item \href{https://www.inserm.fr/dossier/chirurgie-assistee-par-ordinateur-cao/}
+    {Inserm — Chirurgie assistée par ordinateur}
+
+    \item \href{https://lejournal.cnrs.fr/articles/lavenement-de-la-robotique-chirurgicale}
+    {CNRS — L'avènement de la robotique chirurgicale}
+
+    \item \href{https://doi.org/10.1146/annurev-control-062420-090543}
+    {Attanasio et al. (2021) — Autonomy in Surgical Robotics}
+
+    \item \href{https://doi.org/10.1126/scirobotics.abj2908}
+    {Saeidi et al. (2022) — Autonomous Robotic Laparoscopic Surgery}
+
+    \item \href{https://doi.org/10.1038/s41746-024-01102-y}
+    {Lee et al. (2024) — Levels of Autonomy in FDA-Cleared Surgical Robots}
+
+    \item \href{https://www.fda.gov/medical-devices/surgery-devices/computer-assisted-surgical-systems}
+    {FDA — Computer-Assisted Surgical Systems}
+
+    \item \href{https://doi.org/10.1109/10.1354}
+    {Kwoh et al. (1988) — Chirurgie cérébrale robotisée}
+
+    \item \href{https://doi.org/10.3390/s23167104}
+    {Sensors (2023) — Robotic Surgery in Urology}
+
+    \item \href{https://doi.org/10.1186/s43057-021-00053-4}
+    {The Cardiothoracic Surgeon (2021) — Intelligence artificielle}
+
+    \item \href{https://doi.org/10.1038/35096636}
+    {Marescaux et al. (2001) — Transatlantic Telesurgery}
+
+    \item \href{https://doi.org/10.1097/00000658-200204000-00005}
+    {Marescaux et al. (2002) — Remote Telesurgery}
+
+    \item \href{https://doi.org/10.1002/rcs.2409}
+    {Cepolina et al. (2022) — Surgical Robotic Systems}
+
+    \item \href{https://www.intuitive.com/en-us/patients/procedures/general-surgery}
+   {Intuitive — Da Vinci Surgery}
+
+    \item \href{https://www.youtube.com/watch?v=ujyFl1_gVKI}
+    {Gustave Roussy (2018) — Chirurgie robotique}
+\end{itemize}
+\end{frame}
+
+\end{document}
